@@ -1,0 +1,692 @@
+/* ============================================================
+   BASE — Alliance Insurance
+   Token-only. No raw hexes, no raw px in section CSS.
+   Layer order: variables.css → base.css → components.css
+   ============================================================ */
+
+
+/* ────────────────────────────────────────────────────────────
+   Reset & globals
+   ──────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  max-width: var(--container-outer);
+  margin-inline: auto;
+  margin-block: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--body-base);
+  line-height: var(--leading-relaxed);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+ul,
+ol,
+blockquote,
+figure {
+  margin-block-start: 0;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   Layout primitives
+   ──────────────────────────────────────────────────────────── */
+
+.container {
+  width: min(100%, calc(var(--container-inner) + (var(--page-pad) * 2)));
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+.container--prose {
+  max-width: calc(var(--container-prose) + var(--page-pad) * 2);
+}
+
+.site-main {
+  display: block;
+}
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.section--tight     { padding-block: var(--space-md) 0; }
+.section--sm        { padding-block: var(--space-xl); }
+.section--lg        { padding-block: var(--space-3xl); }
+.section--soft      { background: var(--color-surface-soft); }
+.section--warm      { background: var(--color-surface-warm); }
+.section--dark      { background: var(--color-surface-dark); color: var(--color-text-on-dark); }
+.section--gradient  { background: var(--grad-deep); color: var(--color-text-on-dark); }
+
+/* Backwards-compat aliases — remove once templates migrate */
+.section-shell        { padding-block: var(--space-2xl); }
+.section-shell--tight { padding-block: var(--space-md) 0; }
+.section-shell--soft  { background: var(--color-surface-soft); }
+.page-section         { padding-block: var(--space-2xl); }
+.page-section--white  { background: transparent; }
+
+
+/* ────────────────────────────────────────────────────────────
+   Eyebrow — single source of truth for uppercase kickers
+   ──────────────────────────────────────────────────────────── */
+
+.eyebrow {
+  display: inline-block;
+  margin-block-end: var(--space-sm);
+  color: var(--color-secondary);
+  font-size: var(--body-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.eyebrow--on-dark { color: var(--color-text-on-dark-muted); }
+
+/* Backwards-compat aliases */
+.section-kicker,
+.page-hero__eyebrow,
+.side-card__eyebrow,
+.resource-card__eyebrow,
+.hero-badge__eyebrow,
+.mega-nav__eyebrow {
+  display: inline-block;
+  margin-block-end: var(--space-sm);
+  color: var(--color-secondary);
+  font-size: var(--body-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.section-kicker--light,
+.page-hero__eyebrow {
+  color: var(--color-text-on-dark-muted);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   Headings — single scale for section heads + display heads
+   ──────────────────────────────────────────────────────────── */
+
+.heading-display {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--heading-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.heading-section {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--heading-1);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.heading-card {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--heading-3);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-snug);
+}
+
+/* Backwards-compat: collapses 5+ duplicated H2 rules into one */
+.section-heading h2,
+.cta-strip__panel h2,
+.cta-banner h2,
+.site-footer__cta h2,
+.page-hero__title,
+.structured-section__head h2 {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--heading-1);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.cta-strip__panel h2,
+.cta-banner h2,
+.site-footer__cta h2,
+.page-hero__title {
+  color: var(--color-text-on-dark);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   Section heading wrapper (heading + lede)
+   ──────────────────────────────────────────────────────────── */
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-block-end: var(--space-lg);
+}
+
+.section-heading--center {
+  max-width: 48rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-heading p,
+.page-hero__text,
+.page-prose,
+.entry-content,
+.section-text {
+  color: var(--color-text-subtle);
+  font-size: var(--body-base);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   Buttons — one system, modifiers for variants
+   ──────────────────────────────────────────────────────────── */
+
+.btn,
+.button-row .wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-bold);
+  font-size: var(--body-base);
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--transition-fast),
+              background-color var(--transition-fast),
+              border-color var(--transition-fast),
+              color var(--transition-fast);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-1px);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-text-on-dark);
+}
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background: transparent;
+  border-color: rgba(92, 196, 206, 0.4);
+  color: var(--color-secondary);
+}
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  border-color: var(--color-primary);
+  color: var(--color-secondary-hover);
+}
+
+.btn--light {
+  background: var(--color-surface);
+  color: var(--color-dark);
+}
+.btn--light:hover,
+.btn--light:focus-visible {
+  background: var(--color-surface-soft);
+}
+
+.btn--ghost-light {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.34);
+  color: var(--color-text-on-dark);
+}
+.btn--ghost-light:hover,
+.btn--ghost-light:focus-visible {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   Text link with arrow
+   ──────────────────────────────────────────────────────────── */
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-link);
+  font-weight: var(--weight-bold);
+  transition: color var(--transition-fast);
+}
+
+.text-link::after {
+  content: "→";
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+  color: var(--color-link-hover);
+  transform: translateY(-1px);
+}
+
+.text-link:hover::after,
+.text-link:focus-visible::after {
+  transform: translateX(3px);
+}
+
+.text-link--on-dark {
+  color: var(--color-text-on-dark);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   Card — single base, modifiers for variants
+   Replaces duplicated surface treatments across 7+ classes.
+   ──────────────────────────────────────────────────────────── */
+
+.card,
+.page-prose,
+.entry-card,
+.side-card,
+.resource-card,
+.coverage-card,
+.story-card,
+.post-card,
+.list-group,
+.faq-item,
+.structured-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card { padding: var(--space-md); }
+
+.page-prose,
+.entry-card { padding: var(--space-lg); }
+
+.structured-card,
+.list-group,
+.coverage-card,
+.resource-card,
+.side-card { padding: var(--space-md); }
+
+.faq-item { padding: var(--space-sm) var(--space-md); }
+
+
+/* ────────────────────────────────────────────────────────────
+   Placeholder grid (until images land)
+   ──────────────────────────────────────────────────────────── */
+
+.placeholder-grid {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  background:
+    linear-gradient(135deg, rgba(92, 196, 206, 0.35), rgba(0, 60, 113, 0.22)),
+    linear-gradient(45deg, rgba(255,255,255,0.18) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.18) 75%, transparent 75%, transparent);
+  background-size: auto, 1.75rem 1.75rem;
+}
+
+.placeholder-grid--hero { height: 100%; }
+.placeholder-grid--wide { min-height: calc(var(--base-sp) * 13); }
+
+
+/* ────────────────────────────────────────────────────────────
+   Page hero (used on every inner page)
+   ──────────────────────────────────────────────────────────── */
+
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--grad-hero);
+}
+
+.page-hero__inner {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--space-2xl) var(--space-2xl);
+}
+
+.page-hero__title {
+  max-width: 12ch;
+  color: var(--color-text-on-dark);
+}
+
+.page-hero__text {
+  max-width: 42rem;
+  margin-block-start: var(--space-md);
+  color: var(--color-text-on-dark-muted);
+}
+
+.page-hero__text p:last-child { margin-block-end: 0; }
+
+.page-hero__actions { margin-block-start: var(--space-md); }
+
+
+/* ────────────────────────────────────────────────────────────
+   Page layout (main + sidebar)
+   ──────────────────────────────────────────────────────────── */
+
+.page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.page-layout__main > * + * {
+  margin-block-start: var(--space-md);
+}
+
+.page-prose--placeholder { background: var(--color-surface-warm); }
+
+.page-prose > * + *,
+.entry-content > * + * { margin-block-start: 1.15em; }
+
+.page-prose h2,
+.page-prose h3,
+.entry-content h2,
+.entry-content h3,
+.post-card__title,
+.section-title {
+  color: var(--color-heading);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-snug);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   Section tabs (sub-nav scoped to a section)
+   ──────────────────────────────────────────────────────────── */
+
+.section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.section-tabs__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.625rem;
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-xs);
+  color: var(--color-secondary);
+  font-weight: var(--weight-bold);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.section-tabs__link:hover,
+.section-tabs__link:focus-visible {
+  background: var(--color-primary-soft);
+}
+
+.section-tabs__link.is-active {
+  background: var(--color-primary-soft);
+  color: var(--color-dark);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   Structured sections (used inside page bodies)
+   ──────────────────────────────────────────────────────────── */
+
+.structured-section + .structured-section {
+  margin-block-start: var(--space-md);
+}
+
+.structured-section__head {
+  margin-block-end: var(--space-md);
+}
+
+.structured-section__head h2 {
+  margin: 0 0 var(--space-xs);
+}
+
+.structured-grid {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.structured-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.structured-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.structured-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.structured-card h3,
+.list-group h3 {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-heading);
+  line-height: var(--leading-snug);
+}
+
+.structured-card p,
+.list-group li,
+.callout-panel p,
+.faq-item p,
+.split-panel p {
+  color: var(--color-text-subtle);
+}
+
+.split-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-warm);
+}
+
+.split-panel__lead p {
+  color: var(--color-heading);
+  font-size: var(--body-lg);
+  font-weight: var(--weight-bold);
+}
+
+.list-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.list-group ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.list-group li + li { margin-block-start: var(--space-xs); }
+
+.faq-list {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  color: var(--color-heading);
+  font-weight: var(--weight-bold);
+}
+
+.faq-item p {
+  margin: var(--space-sm) 0 0;
+}
+
+.callout-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--grad-soft);
+}
+
+.side-card + .side-card { margin-block-start: var(--space-md); }
+
+.side-card--accent {
+  background: var(--grad-deep);
+  color: var(--color-text-on-dark);
+}
+
+.side-card h3 {
+  margin: 0 0 var(--space-sm);
+  line-height: var(--leading-snug);
+}
+
+.side-card__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side-card__links li + li { margin-block-start: var(--space-xs); }
+
+.side-card__links a {
+  color: var(--color-secondary);
+  font-weight: var(--weight-semibold);
+}
+
+.side-card--accent a,
+.side-card--accent p,
+.side-card--accent h3 {
+  color: var(--color-text-on-dark);
+}
+
+.side-card--accent .side-card__eyebrow {
+  color: var(--color-text-on-dark-muted);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   Posts grid
+   ──────────────────────────────────────────────────────────── */
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.post-card { overflow: hidden; padding: 0; }
+
+.post-card__media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.post-card__body { padding: var(--space-md); }
+
+.post-card__meta {
+  margin-block-end: var(--space-xs);
+  color: var(--color-secondary);
+  font-size: var(--body-sm);
+  font-weight: var(--weight-bold);
+}
+
+.post-card__title {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--heading-3);
+}
+
+.post-card__excerpt {
+  color: var(--color-text-subtle);
+}
+
+.post-card__link {
+  display: inline-flex;
+  margin-block-start: var(--space-sm);
+  color: var(--color-secondary);
+  font-weight: var(--weight-bold);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   Responsive collapses
+   ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .page-layout { grid-template-columns: 1fr; }
+  .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .structured-grid--4,
+  .structured-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+  .section,
+  .section-shell,
+  .page-section { padding-block: var(--space-xl); }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .section-heading--center { align-items: center; }
+
+  .page-hero__inner {
+    padding-block: var(--space-xl);
+  }
+
+  .posts-grid { grid-template-columns: 1fr; }
+
+  .structured-grid--2,
+  .structured-grid--3,
+  .structured-grid--4,
+  .list-groups,
+  .split-panel { grid-template-columns: 1fr; }
+
+  .callout-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
